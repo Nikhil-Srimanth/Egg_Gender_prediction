@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Egg Gender Detector</title>
+</head>
+<body>
+    <h1>Egg Gender Detector</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <button type="submit">Upload & Detect</button>
+    </form>
+
+    {% if result %}
+    <h2>Results:</h2>
+    <p>Gender: {{ result.gender }}</p>
+    <p>Confidence: {{ result.confidence }}</p>
+    <p>Long Axis: {{ result.long_axis }}</p>
+    <p>Short Axis: {{ result.short_axis }}</p>
+    <p>Shape Index: {{ result.shape_index }}</p>
+    <img src="{{ url_for('static', filename='uploads/processed_' + request.files['image'].filename) }}" width="300">
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Chick Viveka - Egg Gender Prediction</title>
+    <style>
+        :root {
+            --bg: linear-gradient(135deg, #fceabb 0%, #f8b5a0 100%);
+            --card: rgba(255, 255, 255, 0.7);
+            --card-border: rgba(255, 255, 255, 0.9);
+            --text-primary: #333;
+            --text-muted: #666;
+            --accent: #ff6a6a;
+            --accent-2: #ff9966;
+            font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            background: var(--bg);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-20px); }
+        }
+
+        #app-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px;
+            flex-direction: column;
+            text-align: center;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        #app-container.fade-out {
+            animation: fadeOut 0.5s ease-out forwards;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 36px 28px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+        }
+
+        .lead {
+            margin: 12px 0 24px;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .btn {
+            cursor: pointer;
+            border: 0;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            color: white;
+            box-shadow: 0 6px 18px rgba(255, 106, 106, 0.3);
+            transition: transform .18s ease, box-shadow .18s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 106, 106, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 4px 12px rgba(255, 106, 106, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div id="app-container">
+        <div class="card">
+            <img src="{{ url_for('static', filename='89c932e0-4ca0-42e0-935c-27d0cc61cf21_removalai_preview.png') }}" alt="Egg Icon" class="logo-img">
+            <h1>Chick Viveka</h1>
+            <p class="lead">Predict the gender of a chick before it hatches! Our AI model analyzes the shape of the egg to give you a prediction.</p>
+            <p class="lead">
+                <strong>Instructions:</strong>
+                <br>1. Place a single egg on a **plain, matte background**.
+                <br>2. Center the egg in the camera view.
+                <br>3. Ensure there are **no strong shadows** on the egg.
+                <br>4. Capture a clear, top-down or slightly angled photo.
+            </p>
+            <a href="/camera" id="start-btn" class="btn">Start Prediction ✨</a>
+        </div>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const container = document.getElementById('app-container');
+            const startButton = document.getElementById('start-btn');
+
+            const transitionToPage = (event) => {
+                event.preventDefault();
+                container.classList.add('fade-out');
+
+                setTimeout(() => {
+                    window.location.href = startButton.href;
+                }, 500); // Match animation duration
+            };
+
+            startButton.addEventListener('click', transitionToPage);
+        });
+    </script>
+</body>
+</html>
